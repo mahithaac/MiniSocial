@@ -1,0 +1,404 @@
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.topbar,
+.row,
+.post-header,
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar {
+  margin-bottom: 20px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.post-body {
+  margin: 10px 0 12px;
+  white-space: pre-wrap;
+}
+
+.error {
+  color: #b91c1c;
+  margin: 6px 0;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.link-btn {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* =========================================================
+   MiniSocial — iOS Frosted Glass (Dark Cosmic Theme)
+   ========================================================= */
+
+:root {
+  --bg-deep: #0b0d14;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-hover: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --text-primary: #f5f7ff;
+  --text-muted: rgba(235, 239, 255, 0.6);
+  --accent: #6c8cff;
+  --accent-glow: rgba(108, 140, 255, 0.35);
+  --danger: rgba(255, 99, 132, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, sans-serif;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(108, 140, 255, 0.22), transparent 40%),
+    radial-gradient(circle at 82% 8%, rgba(168, 85, 247, 0.18), transparent 36%),
+    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.12), transparent 45%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main centered column */
+#root,
+.app,
+.app-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+
+/* Title / header */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 0%, #b8c7ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Frosted glass card shared style */
+.composer,
+form.composer,
+.post-card,
+.post,
+.auth-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Stack textarea and Post update button cleanly */
+.composer,
+form.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+textarea,
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--text-muted);
+}
+
+textarea:focus,
+input:focus {
+  border-color: rgba(108, 140, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.18);
+}
+
+/* iOS pill buttons */
+button {
+  appearance: none;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--glass-highlight);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary action button (Post update / submit) */
+.composer button,
+button[type="submit"] {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #6c8cff 0%, #8b6cff 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.composer button:hover:not(:disabled),
+button[type="submit"]:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Feed spacing */
+.feed,
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Post header: clean gap between author name and timestamp */
+.post-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.post-header strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.muted {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.post-body {
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+/* Like / Delete action row */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle glass comment list & form */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.comment-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.comment-form input {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+}
+
+/* Error message pill */
+.error,
+.error-banner {
+  background: rgba(255, 99, 132, 0.14);
+  border: 1px solid rgba(255, 99, 132, 0.35);
+  color: #ffd1dc;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 0.88rem;
+}
+
+/* Final polish: crisp left alignment & subtle glass spacing */
+.post-body,
+.comment-item {
+  text-align: left;
+}
+
+.comment-item strong {
+  color: #ffffff;
+  margin-right: 4px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.topbar h1 {
+  margin: 0;
+  text-align: left;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Center the entire app horizontally */
+#root,
+.app,
+.container {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Fix the clipped "Need an account? Sign up" button */
+.card button[type="button"],
+.auth-toggle {
+  height: auto;
+  min-height: 36px;
+  padding: 8px 16px;
+  line-height: 1.4;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Center the empty-feed text and card heading */
+.card h2,
+.muted {
+  text-align: center;
+}
+
+.topbar,
+.topbar h1 {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 10px;
+  display: block;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 0.9rem;
+  margin: 6px 0;
+}
+
+/* Pagination bar */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 32px;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
